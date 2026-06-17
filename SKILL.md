@@ -20,7 +20,7 @@ Worker Agent 在執行任務時，可以在關鍵節點（計畫審查、卡關�
 
 角色分工：
 - **使用者**：任務委託者 / Final Authority
-- **Worker Agent**：實際操作者，可自主判斷與執行（推薦 DeepSeek V4 Pro 等便宜模型）
+- **Worker Agent**：實際操作者，可自主判斷與執行。指的是 Hermes Agent、OpenCode、OpenClaw、Claude Code、Codex CLI 等 agent 軟體；底層模型可使用 DeepSeek V4 Pro、Qwen、MiMo 等便宜模型。
 - **ChatGPT Web**：Persistent Consultant / Reviewer，審查計畫、診斷卡關、驗收完成
 
 ## When to Use

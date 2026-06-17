@@ -23,7 +23,7 @@
 
 它的想法很簡單：
 
-- 讓便宜、快速的模型當 **Worker Agent**，負責實際做事。
+- 讓 Hermes Agent、OpenCode、OpenClaw 等 AI agent 軟體當 **Worker Agent**，並使用便宜、快速的模型負責實際做事。
 - 讓 ChatGPT Web 當 **顧問 / 審查者**，只在關鍵節點給第二意見。
 - 所有請教都放在同一個 ChatGPT 對話裡，讓顧問記得任務脈絡。
 
@@ -68,9 +68,28 @@
 
 | 角色 | 建議工具 | 職責 |
 |---|---|---|
-| Worker Agent | DeepSeek、Qwen、MiMo，或其他便宜模型 | 實際執行任務、修改檔案、跑測試、整理狀態 |
+| Worker Agent | Hermes Agent、OpenCode、OpenClaw、Claude Code、Codex CLI 等 agent 軟體；模型可用 DeepSeek、Qwen、MiMo，或其他便宜模型 | 實際執行任務、修改檔案、跑測試、整理狀態 |
 | ChatGPT Web | ChatGPT Plus / Pro | 審查計畫、指出風險、協助卡關診斷、完成前驗收 |
 | 你 | — | 任務委託者與最終決策者 |
+
+### Worker Agent 是什麼軟體？
+
+這裡的 **Worker Agent** 指的是「實際幫你動手做事的 AI agent 軟體」，不是單指模型本身。
+
+可以是：
+
+- [Hermes Agent](https://github.com/NousResearch/hermes-agent)
+- OpenCode
+- OpenClaw
+- Claude Code
+- Codex CLI
+- 其他能讀取這個流程、操作檔案、執行指令，並能透過 MCP / browser automation 打開 ChatGPT Web 的 agent
+
+簡單說：
+
+- **Agent 軟體**：負責用工具做事，例如 Hermes Agent / OpenCode / OpenClaw。
+- **底層模型**：負責思考與產生文字，例如 DeepSeek / Qwen / MiMo。
+- **ChatGPT Web**：只在關鍵節點擔任顧問與 reviewer。
 
 ### 工作流程
 
@@ -296,7 +315,7 @@ MIT
 
 The idea is simple:
 
-- Use a fast, low-cost model as the **Worker Agent** that does the actual work.
+- Use AI agent software such as Hermes Agent, OpenCode, or OpenClaw as the **Worker Agent**, running a fast, low-cost model to do the actual work.
 - Use ChatGPT Web as a **consultant / reviewer** only at key checkpoints.
 - Keep all consultations inside the same ChatGPT conversation so the consultant remembers the task context.
 
@@ -341,9 +360,28 @@ Avoid this workflow for:
 
 | Role | Suggested tool | Responsibility |
 |---|---|---|
-| Worker Agent | DeepSeek, Qwen, MiMo, or another low-cost model | Executes the task, edits files, runs tests, summarizes state |
+| Worker Agent | Agent software such as Hermes Agent, OpenCode, OpenClaw, Claude Code, or Codex CLI; model can be DeepSeek, Qwen, MiMo, or another low-cost model | Executes the task, edits files, runs tests, summarizes state |
 | ChatGPT Web | ChatGPT Plus / Pro | Reviews plans, points out risks, diagnoses stuck states, validates completion |
 | You | — | Task owner and final authority |
+
+### What software can be the Worker Agent?
+
+In this project, **Worker Agent** means the AI agent software that actually performs the task. It is not just the model itself.
+
+Examples include:
+
+- [Hermes Agent](https://github.com/NousResearch/hermes-agent)
+- OpenCode
+- OpenClaw
+- Claude Code
+- Codex CLI
+- Any other agent that can read this workflow, edit files, run commands, and open ChatGPT Web through MCP / browser automation
+
+In short:
+
+- **Agent software** does the tool work, for example Hermes Agent / OpenCode / OpenClaw.
+- **Underlying model** does the reasoning and text generation, for example DeepSeek / Qwen / MiMo.
+- **ChatGPT Web** acts only as the consultant and reviewer at key checkpoints.
 
 ### Workflow
 
