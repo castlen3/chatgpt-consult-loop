@@ -86,7 +86,7 @@ In short:
 
 ### Workflow
 
-The Worker Agent returns to the same ChatGPT conversation at four key checkpoints:
+The Worker Agent returns to the same ChatGPT conversation at five key checkpoints:
 
 1. **Bootstrap: before the task starts**
    - Set up ChatGPT as the persistent consultant.
@@ -100,7 +100,12 @@ The Worker Agent returns to the same ChatGPT conversation at four key checkpoint
    - The Worker stops instead of blindly retrying.
    - It shares both attempts, error messages, current state, and hypotheses with ChatGPT.
 
-4. **Completion Review: before reporting back to the user**
+4. **Strategy Shift Review: when the task changes category or the next step is high-risk**
+   - Do not wait for two failures if the problem category changed.
+   - When the Worker notices the problem has shifted from the original task to a different category — for example, performance tuning turning into Windows deployment or process lifecycle issues — stop early and ask.
+   - The goal is to prevent token burn and blind trial-and-error.
+
+5. **Completion Review: before reporting back to the user**
    - The Worker asks ChatGPT to validate whether the task is actually complete.
    - The goal is to confirm that it basically works and has no blocking issues.
 
@@ -214,6 +219,7 @@ When a task needs a second opinion, the Worker Agent follows the flow defined in
 - `templates/bootstrap.md`
 - `templates/plan_review.md`
 - `templates/stuck_after_two_failures.md`
+- `templates/strategy_shift_review.md`
 - `templates/completion_review.md`
 
 ### Fill templates with Python
@@ -266,6 +272,7 @@ chatgpt-consult-loop/
 │   ├── bootstrap.md
 │   ├── plan_review.md
 │   ├── stuck_after_two_failures.md
+│   ├── strategy_shift_review.md
 │   └── completion_review.md
 ├── tests/
 │   └── test_consult_loop.py

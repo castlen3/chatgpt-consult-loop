@@ -74,6 +74,38 @@ Worker 產生初始理解與計畫後，讀取 `templates/plan_review.md`，填�
 - 兩次嘗試的過程與錯誤
 - 目前狀態
 - 具體問題
+- 是否涉及任務類型切換（若是，應改用 Step 2.5 的 strategy_shift_review）
+
+### Step 2.5: Mandatory Stop Gates / Strategy Shift Review
+
+除了「同一 subgoal 連續失敗兩次」之外，只要發生以下任一情況，Worker **必須停止執行，先問 ChatGPT supervisor**，不可以繼續盲試：
+
+- **任務類型已經改變**：例如從 coding / benchmarking / model tuning 轉成 OS、deployment、network、permissions、auth、Windows session、process lifecycle、driver / GPU runtime 問題。
+- **多條合理路徑且選錯代價高**：下一步有多條合理路徑，而且選錯會浪費大量時間或 token。
+- **數據不可比較**：benchmark 條件與前一輪不一致，導致數據不可比較。
+- **數據矛盾**：結果與前面已驗證的數據矛盾。
+- **覆蓋已知可工作的設定**：下一步會覆蓋、刪除或替換已知可工作的設定、腳本、檔案或服務。
+- **高成本下一步**：下一步預期耗時或 token 成本高。
+- **依賴未驗證假設**：Worker 需要依賴未驗證假設才能繼續。
+- **一次明確失敗且下一步非低風險**：已經出現一次明確 failure，而且下一步不是便宜、可逆、低風險的診斷，而是改變策略或部署方式。
+
+#### Confidence Gate
+
+| Confidence | 規則 |
+|---|---|
+| **HIGH** | 可繼續執行。 |
+| **MEDIUM** | 只有在下一步 cheap、reversible、low-risk 時可先試一次。 |
+| **LOW** | 必須問 supervisor。 |
+
+若 MEDIUM/LOW 且 next action expensive / risky / changes strategy，必須先問。
+
+發生上述情況時，讀取 `templates/strategy_shift_review.md`，填入：
+- 原始任務 / 目前已完成的部分
+- 原本問題類型 / 現在問題類型
+- 觸發停損的原因
+- 已嘗試的診斷 / 目前觀察到的現象
+- Worker 的根因假設 / 可選策略 / 建議的下一步
+- 需要 supervisor 決策的問題
 
 ### Step 3: Completion Review（完成前）
 

@@ -1,5 +1,7 @@
 # Stuck After Two Failures Template
 # 用途：Worker 連續兩次失敗時，停下來向 ChatGPT 請教診斷
+# ⚠️ 如果卡關原因已涉及任務類型切換（如 coding → OS / deployment / permissions / auth / session management），
+#    應改用 strategy_shift_review.md，不要繼續只用此模板。
 
 Worker 在同一個 subgoal 上連續失敗兩次，已停止執行，請協助診斷。
 
@@ -10,6 +12,10 @@ Worker 在同一個 subgoal 上連續失敗兩次，已停止執行，請協助�
 ## 目前 Subgoal
 
 {{目前嘗試達成的目標}}
+
+## 是否涉及任務類型切換
+
+{{是否涉及任務類型切換}}
 
 ## 第一次嘗試
 

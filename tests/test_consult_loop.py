@@ -37,6 +37,7 @@ class ConsultLoopTests(unittest.TestCase):
             **{
                 "原始任務描述": "task",
                 "目前嘗試達成的目標": "subgoal",
+                "是否涉及任務類型切換": "否，同一類型問題",
                 "第一次做法": "first action",
                 "第一次結果": "first result",
                 "第一次錯誤": "first error",
@@ -51,6 +52,32 @@ class ConsultLoopTests(unittest.TestCase):
         self.assertNotIn("{{", prompt)
         self.assertIn("first action", prompt)
         self.assertIn("second action", prompt)
+        self.assertIn("否，同一類型問題", prompt)
+
+
+    def test_fill_template_replaces_all_strategy_shift_fields(self):
+        prompt = consult_loop.fill_template(
+            "strategy_shift_review",
+            strict=True,
+            **{
+                "原始任務描述": "benchmark model throughput",
+                "目前已完成的部分": "ran 3 benchmarks successfully",
+                "原本問題類型": "performance tuning",
+                "現在問題類型": "Windows process lifecycle / deployment",
+                "觸發停損的原因": "benchmark process hangs after OS update",
+                "已嘗試的診斷": "checked logs, retried with clean env",
+                "目前觀察到的現象": "process exits silently with code 1",
+                "Worker 的根因假設": "OS-level permission or service change",
+                "可選策略": "A) rollback OS update B) check service config C) ask supervisor",
+                "Worker 建議的下一步": "ask supervisor — too many unknowns",
+                "需要 supervisor 決策的問題": "should we rollback or investigate further",
+            },
+        )
+        self.assertNotIn("{{", prompt)
+        self.assertIn("benchmark model throughput", prompt)
+        self.assertIn("Windows process lifecycle / deployment", prompt)
+        self.assertIn("A) rollback OS update", prompt)
+        self.assertIn("ask supervisor", prompt)
 
 
     def test_get_next_log_number_ignores_non_numeric_prefixes(self):

@@ -86,7 +86,7 @@
 
 ### 工作流程
 
-Worker Agent 會在四個關鍵節點回到同一個 ChatGPT 對話請教：
+Worker Agent 會在五個關鍵節點回到同一個 ChatGPT 對話請教：
 
 1. **Bootstrap：任務開始前**
    - 設定 ChatGPT 的顧問角色。
@@ -100,7 +100,12 @@ Worker Agent 會在四個關鍵節點回到同一個 ChatGPT 對話請教：
    - Worker 停下來，不再盲試。
    - 把兩次嘗試、錯誤訊息、目前假設交給 ChatGPT 診斷。
 
-4. **Completion Review：回報使用者前**
+4. **Strategy Shift Review：任務類型切換或高風險不確定性時**
+   - 這不是等失敗兩次才用。
+   - 當 Worker 發現問題已經從原始任務轉成另一類問題，例如 performance tuning 轉成 Windows deployment / process lifecycle，就要提前停下來問。
+   - 目標是防止 token 爆量與盲目嘗試。
+
+5. **Completion Review：回報使用者前**
    - Worker 認為任務完成後，先請 ChatGPT 驗收。
    - 確認是否至少跑通、有沒有阻塞問題、能不能回報使用者。
 
@@ -214,6 +219,7 @@ cp -R SKILL.md templates scripts ~/.hermes/skills/chatgpt-consult-loop/
 - `templates/bootstrap.md`
 - `templates/plan_review.md`
 - `templates/stuck_after_two_failures.md`
+- `templates/strategy_shift_review.md`
 - `templates/completion_review.md`
 
 ### 用 Python 填入 template
@@ -266,6 +272,7 @@ chatgpt-consult-loop/
 │   ├── bootstrap.md
 │   ├── plan_review.md
 │   ├── stuck_after_two_failures.md
+│   ├── strategy_shift_review.md
 │   └── completion_review.md
 ├── tests/
 │   └── test_consult_loop.py
